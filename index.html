@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Application Form — Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="container" aria-live="polite">
+    <h1>Registration / Application Form</h1>
+    <p class="lead">Fill in all required details. Fields marked with <span class="required">*</span> are mandatory.</p>
+
+    <form id="appForm" class="form" action="submit.php" method="post" enctype="multipart/form-data" novalidate>
+
+      <div class="form-grid">
+
+        <!-- PERSONAL -->
+        <div class="full">
+          <fieldset class="fieldset" aria-labelledby="personalLegend">
+            <legend id="personalLegend">Personal Details</legend>
+
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="field">
+                <label for="name">Full name <span class="required">*</span></label>
+                <input id="name" name="name" type="text" required autocomplete="name" placeholder="First Middle Last" />
+              </div>
+
+              <div class="field">
+                <label for="dob">Date of Birth <span class="required">*</span></label>
+                <input id="dob" name="dob" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span class="required">*</span></label>
+                <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone <span class="required">*</span></label>
+                <input id="phone" name="phone" type="tel" required placeholder="10 digit mobile" pattern="[0-9]{10}" />
+                <span class="hint">Enter 10 digit number without country code.</span>
+              </div>
+
+              <div class="field">
+                <label for="nationality">Nationality</label>
+                <input id="nationality" name="nationality" type="text" placeholder="e.g., Indian" />
+              </div>
+
+              <!-- GENDER -->
+              <div class="field full" style="margin-top:12px;">
+                <label style="font-weight:700; color:#0d244f;">Gender</label>
+                <div class="row-inline" style="margin-top:6px;">
+                  <label class="selectable"><input type="radio" name="gender" value="Male"> Male</label>
+                  <label class="selectable"><input type="radio" name="gender" value="Female"> Female</label>
+                  <label class="selectable"><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+              </div>
+
+              <!-- LANGUAGES -->
+              <div class="field full" style="margin-top:12px;">
+                <label style="font-weight:700; color:#0d244f;">Languages Known</label>
+                <div class="row-inline" style="margin-top:6px;">
+                  <label class="selectable"><input type="checkbox" name="languages[]" value="English"> English</label>
+                  <label class="selectable"><input type="checkbox" name="languages[]" value="Kannada"> Kannada</label>
+                  <label class="selectable"><input type="checkbox" name="languages[]" value="Hindi"> Hindi</label>
+                  <label class="selectable"><input type="checkbox" name="languages[]" value="Telugu"> Telugu</label>
+                  <label class="selectable"><input type="checkbox" name="languages[]" value="Tamil"> Tamil</label>
+                </div>
+              </div>
+
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="full" style="margin-top:8px;">
+          <fieldset class="fieldset" aria-labelledby="contactLegend">
+            <legend id="contactLegend">Contact & Address</legend>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="field full">
+                <label for="address_current">Current Address <span class="required">*</span></label>
+                <textarea id="address_current" name="address_current" required placeholder="House / Street / Locality"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" placeholder="City" />
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <input id="state" name="state" type="text" placeholder="State" />
+              </div>
+              <div class="field">
+                <label for="pincode">Pincode</label>
+                <input id="pincode" name="pincode" type="text" maxlength="6" placeholder="Postal code" />
+              </div>
+
+              <div class="field">
+                <label for="photo">Upload Photo (optional)</label>
+                <input id="photo" name="photo" type="file" accept="image/*" />
+                <span class="hint">JPG/PNG, max 2MB recommended. Saved to server if uploaded.</span>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- ACADEMIC -->
+        <div class="full" style="margin-top:8px;">
+          <fieldset class="fieldset" aria-labelledby="academicLegend">
+            <legend id="academicLegend">Academic / Course Details</legend>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="field">
+                <label for="college">College / Institution <span class="required">*</span></label>
+                <input id="college" name="college" type="text" required placeholder="College name" />
+              </div>
+
+              <div class="field">
+                <label for="course">Course / Program <span class="required">*</span></label>
+                <select id="course" name="course" required>
+                  <option value="">Select Course</option>
+                  <option>BTech - Computer Science</option>
+                  <option>BTech - Information Technology</option>
+                  <option>BSc - Computer Science</option>
+                  <option>BCA</option>
+                  <option>Diploma</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="branch">Branch / Specialization</label>
+                <input id="branch" name="branch" type="text" placeholder="Branch or specialization" />
+              </div>
+
+              <div class="field">
+                <label for="year">Year / Semester</label>
+                <select id="year" name="year">
+                  <option value="">Select</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- DECLARATION -->
+        <div class="full" style="margin-top:8px;">
+          <fieldset class="fieldset" aria-labelledby="declarationLegend">
+            <legend id="declarationLegend">Declaration</legend>
+            <div class="field full" style="margin-top:8px;">
+              <div style="display:flex; gap:12px; margin-top:8px; align-items:center;">
+                <input id="agree" name="agree" type="checkbox" required />
+                <label for="agree" style="font-weight:600;">I declare that the information provided is true <span class="required">*</span></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Submit Application</button>
+      </div>
+
+      <div id="formMessage" aria-live="polite" style="margin-top:12px;"></div>
+
+    </form>
+  </main>
+</body>
+</html>
